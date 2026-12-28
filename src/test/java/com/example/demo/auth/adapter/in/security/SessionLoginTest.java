@@ -25,7 +25,7 @@ import com.example.demo.smoke.WithoutDatabaseTest;
 @WithoutDatabaseTest
 class SessionLoginTest {
 
-	private static final String PROTECTED_PATH = "/v3/api-docs";
+	private static final String PROTECTED_PATH = "/actuator";
 
 	@Autowired
 	private MockMvc mockMvc;
