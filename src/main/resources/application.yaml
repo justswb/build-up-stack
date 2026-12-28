@@ -8,3 +8,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  mvc:
+    # 검증 실패 로그에 비밀번호 원문이 남지 않게 한다 (기본 처리기와 devtools 는 거부된 값을 기록한다)
+    problemdetails:
+      enabled: true
+    log-resolved-exception: false

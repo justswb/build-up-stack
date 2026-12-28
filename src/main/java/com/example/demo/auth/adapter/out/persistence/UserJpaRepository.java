@@ -8,4 +8,6 @@ interface UserJpaRepository extends Repository<UserJpaEntity, Long> {
 
 	Optional<UserJpaEntity> findByUsername(String username);
 
+	UserJpaEntity save(UserJpaEntity user);
+
 }
