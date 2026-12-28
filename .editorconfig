@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+indent_size = 4
+tab_width = 4
+
+[*.java]
+max_line_length = 120
+
+# YAML 은 문법상 탭 들여쓰기를 허용하지 않는다
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# Markdown 은 줄 끝 스페이스 2칸이 줄바꿈 문법이다
+[*.md]
+trim_trailing_whitespace = false
+
+[*.bat]
+end_of_line = crlf

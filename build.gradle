@@ -1,5 +1,7 @@
 plugins {
 	id 'java'
+	id 'checkstyle'
+	id 'com.diffplug.spotless' version '8.12.0'
 	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -12,6 +14,29 @@ java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
 	}
+}
+
+checkstyle {
+	toolVersion = '14.6.0'
+	configFile = file('config/checkstyle/naver-checkstyle-rules.xml')
+	maxErrors = 0
+	maxWarnings = 0
+}
+
+spotless {
+	lineEndings = 'UNIX'
+	java {
+		// Checkstyle 의 [import-grouping] 과 같은 순서 (static import 가 맨 위)
+		importOrder('\\#', 'java', 'javax', 'org', 'net', 'com', '', 'com.nhncorp', 'com.navercorp', 'com.naver')
+		eclipse('4.41').configFile('config/spotless/naver-eclipse-formatter.xml')
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
+// 함께 실행할 때 Checkstyle 은 자동 수정된 코드를 검사한다
+tasks.withType(Checkstyle).configureEach {
+	mustRunAfter('spotlessApply')
 }
 
 repositories {
