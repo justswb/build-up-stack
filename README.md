@@ -27,3 +27,6 @@ PostgreSQL이 필요하다. 접속 정보는 환경 변수로 넘긴다.
 ```bash
 ./gradlew spotlessApply
 ```
+
+## Decision records
+설계 결정은 [docs/adr](docs/adr/README.md)에 남긴다. 기록 방식은 [의사결정 기록 자동화](docs/decision-log.md)를 참고한다.
