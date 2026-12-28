@@ -8,6 +8,7 @@
 | Gradle `checkstyle` 플러그인 | Gradle 9.9.4 내장 | Checkstyle 실행 | Apache-2.0 |
 | [Naver Java Coding Convention](https://github.com/naver/hackday-conventions-java) | 1.2 (commit e12658e) | Checkstyle 규칙과 Eclipse 포매터 설정의 원본 | 저장소에 명시되지 않음 |
 | EditorConfig | - (`.editorconfig` 파일) | 에디터의 들여쓰기, 줄바꿈 설정 | - |
+| Bouncy Castle (`org.bouncycastle:bcprov-jdk18on`) | 1.87 | 비밀번호 해시 (Spring Security `Argon2PasswordEncoder`가 사용) | Bouncy Castle Licence |
 
 ## 사용법
 
