@@ -11,6 +11,14 @@
 
 ## How to run
 ### http://localhost:8080
+PostgreSQL이 필요하다. 접속 정보는 환경 변수로 넘긴다.
+
+| 환경 변수 | 기본값 |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/demo` |
+| `DB_USERNAME` | `postgres` |
+| `DB_PASSWORD` | `postgres` |
+
 ```bash
 ./gradlew bootRun
 ```
