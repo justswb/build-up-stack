@@ -14,3 +14,8 @@
 ```bash
 ./gradlew bootRun
 ```
+
+## Code format
+```bash
+./gradlew spotlessApply
+```
