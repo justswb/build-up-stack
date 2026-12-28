@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Spring Security 의 인증 요청을 유스케이스로 연결한다.
- * 폼 로그인, 세션 저장, 세션 고정 보호, 로그아웃은 Spring Boot 기본 보안 설정을 그대로 쓴다.
+ * 폼 로그인, 세션 저장, 세션 고정 보호, 로그아웃은 Spring Security 기본 동작을 그대로 쓴다.
  */
 @Component
 @RequiredArgsConstructor

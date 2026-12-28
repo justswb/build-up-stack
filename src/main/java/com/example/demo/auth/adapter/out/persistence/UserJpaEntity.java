@@ -26,4 +26,9 @@ class UserJpaEntity {
 	@Column(name = "encoded_password", nullable = false)
 	private String encodedPassword;
 
+	UserJpaEntity(String username, String encodedPassword) {
+		this.username = username;
+		this.encodedPassword = encodedPassword;
+	}
+
 }

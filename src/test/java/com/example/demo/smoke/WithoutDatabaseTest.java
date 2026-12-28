@@ -9,6 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
+import com.example.demo.auth.application.port.out.CreateUserPort;
 import com.example.demo.auth.application.port.out.LoadUserCredentialsPort;
 
 /**
@@ -19,6 +20,6 @@ import com.example.demo.auth.application.port.out.LoadUserCredentialsPort;
 @SpringBootTest(properties = "spring.autoconfigure.exclude="
 	+ "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration")
 @AutoConfigureMockMvc
-@MockitoBean(types = LoadUserCredentialsPort.class)
+@MockitoBean(types = {LoadUserCredentialsPort.class, CreateUserPort.class})
 public @interface WithoutDatabaseTest {
 }
