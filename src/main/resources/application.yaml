@@ -1,3 +1,12 @@
 spring:
   application:
     name: demo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/demo}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 스키마는 Flyway 가 관리하고 Hibernate 는 매핑 일치만 확인한다
+      ddl-auto: validate

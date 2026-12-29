@@ -10,6 +10,14 @@
 ![Gradle](https://img.shields.io/badge/Gradle-9.9.4-02303A?logo=gradle&logoColor=white)
 
 ## How to run
+PostgreSQL 이 필요합니다. 데이터베이스는 미리 만들어 두고, 테이블은 실행할 때 Flyway 가 생성합니다.
+
+| 환경 변수 | 기본값 |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/demo` |
+| `DB_USERNAME` | `postgres` |
+| `DB_PASSWORD` | `postgres` |
+
 ### http://localhost:8080
 ```bash
 ./gradlew bootRun

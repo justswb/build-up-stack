@@ -1,0 +1,6 @@
+CREATE TABLE users (
+	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	username VARCHAR(50) NOT NULL,
+	encoded_password VARCHAR(255) NOT NULL,
+	CONSTRAINT uq_users_username UNIQUE (username)
+);
