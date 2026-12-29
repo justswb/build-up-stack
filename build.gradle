@@ -44,7 +44,7 @@ sonar {
 	properties {
 		property 'sonar.projectKey', 'build-up-stack'
 		property 'sonar.projectName', 'build-up-stack'
-		// 지정하지 않으면 플러그인이 SonarQube Cloud 로 전송한다
+		// 지정하지 않으면 플러그인이 SonarQube Cloud 로 전송한다. CI 는 -D 옵션으로 Cloud 를 지정한다
 		property 'sonar.host.url', 'http://localhost:9100'
 	}
 }

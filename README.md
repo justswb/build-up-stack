@@ -1,5 +1,6 @@
 # build-up-stack
 
+[![CI](https://github.com/justswb/build-up-stack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/justswb/build-up-stack/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-437291?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F?logo=springboot&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-6DB33F?logo=springsecurity&logoColor=white)
