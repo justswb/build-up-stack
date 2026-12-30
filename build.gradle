@@ -12,6 +12,10 @@ group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 description = 'Demo project for Spring Boot'
 
+// CVE-2026-142547(Jackson), CVE-2026-92877(JAXB) 대응. Spring Boot 가 이 버전 이상을 관리하면 제거한다
+ext['jackson-bom.version'] = '3.1.10'
+ext['glassfish-jaxb.version'] = '4.0.10'
+
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
