@@ -1,7 +1,9 @@
 plugins {
 	id 'java'
 	id 'checkstyle'
+	id 'jacoco'
 	id 'com.diffplug.spotless' version '8.12.0'
+	id 'org.sonarqube' version '7.6.0.18749'
 	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -9,6 +11,10 @@ plugins {
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
 description = 'Demo project for Spring Boot'
+
+// CVE-2026-142547(Jackson), CVE-2026-92877(JAXB) 대응. Spring Boot 가 이 버전 이상을 관리하면 제거한다
+ext['jackson-bom.version'] = '3.1.10'
+ext['glassfish-jaxb.version'] = '4.0.10'
 
 java {
 	toolchain {
@@ -31,6 +37,19 @@ spotless {
 		eclipse('4.41').configFile('config/spotless/naver-eclipse-formatter.xml')
 		trimTrailingWhitespace()
 		endWithNewline()
+	}
+}
+
+jacoco {
+	toolVersion = '0.8.16'
+}
+
+sonar {
+	properties {
+		property 'sonar.projectKey', 'build-up-stack'
+		property 'sonar.projectName', 'build-up-stack'
+		// 지정하지 않으면 플러그인이 SonarQube Cloud 로 전송한다. CI 는 -D 옵션으로 Cloud 를 지정한다
+		property 'sonar.host.url', 'http://localhost:9100'
 	}
 }
 
@@ -71,4 +90,16 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+// SonarQube 는 XML 리포트에서 커버리지를 읽는다
+tasks.named('jacocoTestReport') {
+	dependsOn tasks.named('test')
+	reports {
+		xml.required = true
+	}
+}
+
+tasks.named('sonar') {
+	dependsOn tasks.named('jacocoTestReport')
 }
